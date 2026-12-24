@@ -32,9 +32,8 @@ bug-reports: "https://github.com/elias-utf8/qcaml/issues"
 depends: [
   "dune" {>= "3.17"}
   "ocaml" {>= "5.2"}
-  "dune-configurator"
   "raylib" {>= "2.0.0"}
-  "alcotest" {with-test}
+  "alcotest" {with-test & >= "1.0.0"}
   "odoc" {with-doc}
   "bisect_ppx" {with-test}
 ]

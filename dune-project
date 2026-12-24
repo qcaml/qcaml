@@ -28,9 +28,8 @@ Features:
 - Comprehensive test suite")
  (depends
   (ocaml (>= 5.2))
-  dune-configurator
   (raylib (>= 2.0.0))
-  (alcotest :with-test)
+  (alcotest (and :with-test (>= 1.0.0)))
   (odoc :with-doc)
   (bisect_ppx :with-test))
  (tags
