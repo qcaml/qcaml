@@ -1,5 +1,5 @@
 (*
- * Copyright 2025 Elias GAUTHIER <elias.gauthier@etu.u-bordeaux.fr>
+ * Copyright 2025 Elias GAUTHIER <gauthierelias@pm.me>
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  *)
 
-let measure qreg target =
+let measure_result qreg target =
     let ran_number = Utils.randfloat () in
     let p0 = ref 0.0 in
     for i = 0 to Register.dim qreg - 1 do
@@ -32,7 +32,8 @@ let measure qreg target =
         for i = 0 to Register.dim qreg - 1 do
             let amp = Register.get_amplitude qreg i in
             Register.set_amplitude qreg i (Complex.cmul_scalar (1.0 /. norm) amp)
-        done
+        done;
+        0
     end else begin
         (* measurement gives 1 *)
         for i = 0 to Register.dim qreg - 1 do
@@ -44,5 +45,8 @@ let measure qreg target =
         for i = 0 to Register.dim qreg - 1 do
             let amp = Register.get_amplitude qreg i in
             Register.set_amplitude qreg i (Complex.cmul_scalar (1.0 /. norm) amp)
-        done
+        done;
+        1
     end
+
+let measure qreg target = ignore (measure_result qreg target)

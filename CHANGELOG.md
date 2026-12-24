@@ -9,8 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Later
 - Additional entangling gates (Toffoli, SWAP)
-- Circuit builder API
-- QASM export functionality
+
+## [1.1.0] - 2026-12-24
+
+### Added
+- `Circuit` module: immutable circuit builder API (`Circuit.create 2 |> Circuit.h 0 |> Circuit.cnot 0 1`)
+- `Circuit.run` to simulate a circuit, returning the final register and classical bits
+- `Circuit.to_qasm` for OpenQASM 2.0 export
+- `Measurement.measure_result`, which returns the measured bit
+- `bell_circuit` example and circuit tests
+
+### Changed
+- `Measurement.measure` is now implemented on top of `measure_result` (no API change)
 
 ## [1.0.0] - 2026-02-15
 
@@ -91,6 +101,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - No circuit builder API yet
 ---
 
+[1.1.0]: https://github.com/elias-utf8/qcaml/releases/tag/v1.1.0
 [1.0.0]: https://github.com/elias-utf8/qcaml/releases/tag/v1.0.0
 [0.1.0]: https://github.com/elias-utf8/qcaml/releases/tag/v0.1.0
 [0.1.1]: https://github.com/elias-utf8/qcaml/releases/tag/v0.1.1

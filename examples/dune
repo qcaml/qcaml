@@ -12,3 +12,7 @@
  (public_name bell_state_exe)
  (name bell_state)
  (libraries quantum))
+(executable
+ (public_name bell_circuit_exe)
+ (name bell_circuit)
+ (libraries quantum))

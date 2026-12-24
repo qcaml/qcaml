@@ -67,6 +67,24 @@ let () =
   </tr>
 </table>
 
+## Build a circuit
+Circuits are immutable values built with a pipeline. They can be simulated with `Circuit.run` or exported to OpenQASM 2.0 (e.g. to run them with Qiskit). Try `dune exec examples/bell_circuit.exe`.
+
+```ocaml
+open Quantum
+let () =
+  let bell =
+    Circuit.create 2
+    |> Circuit.h 0
+    |> Circuit.cnot 0 1
+    |> Circuit.measure 0
+    |> Circuit.measure 1
+  in
+  let _reg, bits = Circuit.run bell in        (* final register + classical bits *)
+  Printf.printf "c = %d%d\n" bits.(1) bits.(0);
+  print_string (Circuit.to_qasm bell)          (* OpenQASM 2.0 program *)
+```
+
 ## Features
 
 <table>
@@ -110,9 +128,9 @@ let () =
       <td>N-qubit registers with CNOT entangling gate</td>
     </tr>
     <tr>
-      <td><strong>Simulator</strong></td>
-      <td><span>○ Planned</span></td>
-      <td>Circuit builder API, QASM export</td>
+      <td><strong>Circuit builder</strong></td>
+      <td><span>✓ Completed</span></td>
+      <td>Immutable circuit builder API, simulation and OpenQASM 2.0 export</td>
     </tr>
   </tbody>
 </table>
@@ -128,7 +146,7 @@ Quantum Computing Course – Math and Theory for Beginners : https://youtu.be/ts
 
 ## Citation
 If you use QCaml in your work, please cite with [CITATION.cff](https://github.com/qcaml/qcaml/blob/readme/CITATION.cff) :<br>
-`Gauthier, E. (2026). QCaml (Version 1.0.0) [Computer software]. https://github.com/qcaml/qcaml`
+`Gauthier, E. (2026). QCaml (Version 1.1.0) [Computer software]. https://github.com/qcaml/qcaml`
 
 ## License
 [Apache License 2.0](https://github.com/qcaml/qcaml/blob/main/LICENSE)
