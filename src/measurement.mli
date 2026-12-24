@@ -16,3 +16,12 @@
     @param target The targer qubit
 *)
 val measure : Register.qreg -> int  -> unit 
+
+(** Measure a qubit in the computational basis and return the outcome.
+    Same as {!measure}, but returns the observed bit.
+
+    @param qreg The qubit register
+    @param target The target qubit
+    @return 0 or 1
+*)
+val measure_result : Register.qreg -> int -> int

@@ -2,5 +2,5 @@
  (name quantum)
  (public_name qcaml)
  (libraries raylib)
- (modules register complex gate visualization utils measurement)
+ (modules register complex gate visualization utils measurement circuit)
  (instrumentation (backend bisect_ppx)))
