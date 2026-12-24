@@ -107,17 +107,6 @@ let () =
       <td>Implementation of fundamental gates (Hadamard, Pauli-X/Y/Z)</td>
     </tr>
     <tr>
-      <td><strong>Quantum Measurements</strong></td>
-      <td><span style="color: #6c757d;">✓ Completed</span></td>
-      <td>Computational basis measurements with probability calculations</td>
-    </tr>
-    <tr>
-    <tr>
-      <td><strong>Bloch sphere visualization</strong></td>
-      <td><span>✓ Completed</span></td>
-      <td>Visualization of qubit states on the Bloch sphere</td>
-    </tr>
-    <tr>
       <td><strong>Rotation Gates</strong></td>
       <td><span>✓ Completed</span></td>
       <td>Rx, Ry, Rz with arbitrary angle rotations</td>
@@ -128,9 +117,39 @@ let () =
       <td>N-qubit registers with CNOT entangling gate</td>
     </tr>
     <tr>
-      <td><strong>Circuit builder</strong></td>
+      <td><strong>Quantum Measurements</strong></td>
       <td><span>✓ Completed</span></td>
-      <td>Immutable circuit builder API, simulation and OpenQASM 2.0 export</td>
+      <td>Computational basis measurements with state collapse, returning the measured bit</td>
+    </tr>
+    <tr>
+      <td><strong>Bloch sphere visualization</strong></td>
+      <td><span>✓ Completed</span></td>
+      <td>Visualization of qubit states on the Bloch sphere</td>
+    </tr>
+    <tr>
+      <td><strong>Circuit Builder</strong></td>
+      <td><span>✓ Completed</span></td>
+      <td>Immutable pipeline API to build circuits and simulate them with <code>Circuit.run</code></td>
+    </tr>
+    <tr>
+      <td><strong>OpenQASM Export</strong></td>
+      <td><span>✓ Completed</span></td>
+      <td>Export circuits to OpenQASM 2.0 with <code>Circuit.to_qasm</code> (Qiskit compatible)</td>
+    </tr>
+    <tr>
+      <td><strong>Additional Gates</strong></td>
+      <td><span>○ Planned</span></td>
+      <td>S, T, CZ, SWAP, Toffoli and controlled phase gates</td>
+    </tr>
+    <tr>
+      <td><strong>Multi-shot Execution</strong></td>
+      <td><span>○ Planned</span></td>
+      <td>Run a circuit many times and get a histogram of measurement results</td>
+    </tr>
+    <tr>
+      <td><strong>Circuit Inverse</strong></td>
+      <td><span>○ Planned</span></td>
+      <td>Compute the adjoint of a circuit (for Grover, phase estimation, uncomputation)</td>
     </tr>
   </tbody>
 </table>
