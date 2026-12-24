@@ -30,7 +30,6 @@ Features:
   (ocaml (>= 5.2))
   (raylib (>= 2.0.0))
   (alcotest (and :with-test (>= 1.5.0)))
-  (odoc :with-doc)
-  (bisect_ppx :with-test))
+  (odoc :with-doc))
  (tags
   (quantum computing simulation qubits gates visualization bloch-sphere)))

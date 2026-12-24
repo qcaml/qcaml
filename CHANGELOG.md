@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - `Measurement.measure` is now implemented on top of `measure_result` (no API change)
+- `alcotest` test dependency now requires version 1.5.0 or later
+
+### Removed
+- Unused `dune-configurator` dependency
+- `bisect_ppx` from package dependencies (only needed for `make coverage`; it does not support OCaml 5.4+)
 
 ## [1.0.0] - 2026-02-15
 
