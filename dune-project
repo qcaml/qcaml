@@ -29,7 +29,7 @@ Features:
  (depends
   (ocaml (>= 5.2))
   (raylib (>= 2.0.0))
-  (alcotest (and :with-test (>= 1.0.0)))
+  (alcotest (and :with-test (>= 1.5.0)))
   (odoc :with-doc)
   (bisect_ppx :with-test))
  (tags
