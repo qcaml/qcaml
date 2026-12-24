@@ -49,6 +49,6 @@ jobs:
           sudo apt-get install -y libgl1-mesa-dev libxi-dev libxcursor-dev libxrandr-dev libxinerama-dev
 
       # Pick the oldest allowed version of every dependency, like opam-repo-ci
-      - run: opam install . --deps-only --with-test --criteria='+removed,+count[version-lag,solution]'
+      - run: opam install . --deps-only --with-test --solver=builtin-0install --criteria='+removed,+count[version-lag,solution]'
 
       - run: opam exec -- dune build -p qcaml @install @runtest
