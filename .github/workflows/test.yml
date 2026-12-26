@@ -8,6 +8,33 @@ on:
 
 jobs:
   test:
+    name: ${{ matrix.os }} / OCaml ${{ matrix.ocaml }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        ocaml: ["5.2", "5"]   # minimum supported and latest 5.x
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: ${{ matrix.ocaml }}
+          opam-disable-sandboxing: true
+
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev libxi-dev libxcursor-dev libxrandr-dev libxinerama-dev
+
+      - run: opam install . --deps-only --with-test --with-doc
+
+      # Same command opam uses to build the released package
+      - run: opam exec -- dune build -p qcaml @install @runtest @doc
+
+  lower-bounds:
+    name: Lower bounds
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,6 +48,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libgl1-mesa-dev libxi-dev libxcursor-dev libxrandr-dev libxinerama-dev
 
-      - run: opam install . --deps-only --with-test
+      # Pick the oldest allowed version of every dependency, like opam-repo-ci
+      - run: opam install . --deps-only --with-test --solver=builtin-0install --criteria='+removed,+count[version-lag,solution]'
 
-      - run: opam exec -- dune runtest
+      - run: opam exec -- dune build -p qcaml @install @runtest

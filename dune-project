@@ -28,10 +28,8 @@ Features:
 - Comprehensive test suite")
  (depends
   (ocaml (>= 5.2))
-  dune-configurator
   (raylib (>= 2.0.0))
-  (alcotest :with-test)
-  (odoc :with-doc)
-  (bisect_ppx :with-test))
+  (alcotest (and :with-test (>= 1.5.0)))
+  (odoc :with-doc))
  (tags
   (quantum computing simulation qubits gates visualization bloch-sphere)))
