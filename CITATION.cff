@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/qcaml/qcaml"
 license: Apache-2.0
 version: "1.1.0"
-date-released: "2026-12-24"
+date-released: "2026-12-26"
 keywords:
   - quantum-computing
   - ocaml

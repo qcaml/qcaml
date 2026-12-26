@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Later
 - Additional entangling gates (Toffoli, SWAP)
 
-## [1.1.0] - 2026-12-24
+## [1.1.0] - 2026-12-26
 
 ### Added
 - `Circuit` module: immutable circuit builder API (`Circuit.create 2 |> Circuit.h 0 |> Circuit.cnot 0 1`)
